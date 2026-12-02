@@ -37,13 +37,17 @@ function fitThumbnailIframe() {
   const stage = document.getElementById("thumb-stage");
   const iframe = document.getElementById("thumb-iframe");
   if (!stage || !iframe) return;
-  const w = stage.clientWidth;
+  const w = stage.getBoundingClientRect().width;
   if (w > 0) {
     const scale = w / 1280;
     iframe.style.transform = `scale(${scale})`;
   }
 }
 window.addEventListener("resize", fitThumbnailIframe);
+if (typeof ResizeObserver !== "undefined") {
+  const stageEl = document.getElementById("thumb-stage");
+  if (stageEl) new ResizeObserver(fitThumbnailIframe).observe(stageEl);
+}
 
 /* ==================== TABS ==================== */
 document.querySelectorAll(".tab-btn").forEach((btn) => {
