@@ -11,7 +11,7 @@ if not exist ".venv\Scripts\python.exe" (
 
 echo ============================================================
 echo   BM EDUCATION - YOUTUBE STUDIO ^& AUTO UPLOADER
-echo   Dang khoi dong giao dien tai http://127.0.0.1:8765 ...
+echo   Dang khoi dong giao dien Web Studio (cong mac dinh 8787)...
 echo ============================================================
 ".venv\Scripts\python.exe" main.py --serve --open-browser
 pause

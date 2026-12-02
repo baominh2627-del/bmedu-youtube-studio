@@ -6,7 +6,7 @@
   "outputs_dir": "outputs",
   "logs_dir": "logs",
   "server_host": "127.0.0.1",
-  "server_port": 8765,
+  "server_port": 8787,
   "chunk_size_mb": 8,
   "min_size_mb": 5.0,
   "min_free_space_multiplier": 1.5,

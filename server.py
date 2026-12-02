@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FastAPI Backend cho BM Education Local Web Studio (chạy tại http://127.0.0.1:8765)."""
+"""FastAPI Backend cho BM Education Local Web Studio (chạy mặc định tại http://127.0.0.1:8787)."""
 
 from __future__ import annotations
 

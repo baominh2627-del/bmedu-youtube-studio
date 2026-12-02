@@ -22,10 +22,13 @@ Ví dụ sử dụng:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import socket
 import sys
 import threading
 import time
+import urllib.request
 import webbrowser
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -61,11 +64,58 @@ def setup_logging(logs_dir: Path) -> None:
     root_logger.addHandler(ch)
 
 
+def _is_studio_already_running(host: str, port: int) -> bool:
+    """Kiểm tra xem cổng hiện tại có phải chính BM Education YouTube Studio đang chạy sẵn hay không."""
+    try:
+        with urllib.request.urlopen(f"http://{host}:{port}/api/bootstrap", timeout=0.8) as resp:
+            if resp.status == 200:
+                data = json.loads(resp.read().decode("utf-8"))
+                return isinstance(data, dict) and "brand" in data and "groups" in data
+    except Exception:
+        return False
+    return False
+
+
+def _is_port_available(host: str, port: int) -> bool:
+    """Kiểm tra cổng hoàn toàn trống trên Windows (không có tiến trình lắng nghe và bind được ngay)."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.settimeout(0.3)
+        if probe.connect_ex((host, port)) == 0:
+            return False
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as binder:
+        try:
+            binder.bind((host, port))
+            return True
+        except OSError:
+            return False
+
+
+def resolve_serve_port(host: str, preferred_port: int, max_tries: int = 25) -> tuple[int, bool]:
+    """
+    Trả về (port, already_running_same_app).
+    - Nếu BM Education Studio đã chạy sẵn ở preferred_port -> trả (preferred_port, True) để mở tab trình duyệt luôn.
+    - Nếu bị app khác (VD radar.py) chiếm -> tự động tịnh tiến tìm cổng trống tiếp theo.
+    """
+    if _is_port_available(host, preferred_port):
+        return preferred_port, False
+    if _is_studio_already_running(host, preferred_port):
+        return preferred_port, True
+
+    for offset in range(1, max_tries + 1):
+        cand = preferred_port + offset
+        if _is_port_available(host, cand):
+            return cand, False
+        if _is_studio_already_running(host, cand):
+            return cand, True
+
+    raise RuntimeError(f"Không tìm thấy cổng trống nào trong dải {preferred_port}..{preferred_port + max_tries}.")
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="BM Education YouTube Studio & Auto Uploader CLI")
     p.add_argument("--serve", action="store_true", help="Khởi động giao diện Local Web Studio (FastAPI)")
     p.add_argument("--open-browser", action="store_true", help="Tự động mở trình duyệt khi chạy --serve")
-    p.add_argument("--port", type=int, default=0, help="Cổng Web Studio (mặc định đọc từ settings.json: 8765)")
+    p.add_argument("--port", type=int, default=0, help="Cổng Web Studio (mặc định đọc từ settings.json: 8787)")
 
     p.add_argument("--package", action="store_true", help="Tạo gói Ảnh bìa + Mô tả offline từ dòng lệnh")
     p.add_argument("--title", type=str, default="", help="Tiêu đề bài học (dùng với --package)")
@@ -100,8 +150,19 @@ def main() -> int:
         from server import app as fastapi_app
 
         host = settings.get("server_host", "127.0.0.1")
-        port = args.port or int(settings.get("server_port", 8765))
+        preferred_port = args.port or int(settings.get("server_port", 8787))
+        port, already_running = resolve_serve_port(host, preferred_port)
         url = f"http://{host}:{port}"
+
+        if already_running:
+            print(f"✅ BM Education YouTube Studio đã đang chạy sẵn tại: {url}")
+            if args.open_browser:
+                webbrowser.open(url)
+            return 0
+
+        if port != preferred_port:
+            print(f"⚠️ Cổng {preferred_port} đang được ứng dụng khác sử dụng -> Tự động chuyển sang cổng trống: {port}")
+
         print(f"🚀 BM Education YouTube Studio đang chạy tại: {url}")
         if args.open_browser:
             threading.Thread(target=lambda: (time.sleep(1.0), webbrowser.open(url)), daemon=True).start()

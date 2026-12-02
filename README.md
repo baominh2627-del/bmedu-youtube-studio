@@ -21,7 +21,7 @@ python -m venv .venv
 Chỉ cần đúp chuột vào file:
 - **`MO_YOUTUBE_STUDIO.bat`** *(hoặc `scripts\start_studio.bat`)*
 
-Trình duyệt sẽ tự mở giao diện tại `http://127.0.0.1:8765`:
+Trình duyệt sẽ tự mở giao diện tại `http://127.0.0.1:8787` *(tự động nhảy sang cổng trống kế tiếp nếu cổng 8787 đang bận)*:
 1. Chọn **Nhóm học** (hoặc dán nguyên tên file video như `BUỔI 31_10 - NHÓM LÝ 12 - 03_ ÔN TẬP GIỮA HỌC KÌ I.mp4` để hệ thống tự tách Nhóm, Buổi và Tiêu đề).
 2. Xem **Live Preview Ảnh bìa 16:9** đổi màu tự động theo từng Nhóm.
 3. Bấm **📥 Xuất Ảnh Bìa (.JPG) + Lưu Gói Text** để tải ảnh bìa về máy (đồng thời lưu trong `outputs/`) và bấm **📋 Copy 1 chạm** cho Tiêu đề, Mô tả, Tags, Tin nhắn Zalo.
