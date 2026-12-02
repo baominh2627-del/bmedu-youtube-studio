@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_face_css | safe }}
+  :root {
+    --theme: {{ theme_color }};
+    --accent: {{ accent_color }};
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #090A12;
+    color: #FFFFFF;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background:
+      radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--theme) 24%, transparent) 0%, transparent 56%),
+      linear-gradient(145deg, #090B14 0%, #161124 52%, #0D162B 100%);
+    padding: 44px 62px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stripe-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 18px,
+      transparent 18px,
+      transparent 36px
+    );
+    pointer-events: none;
+  }
+  .top-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .alert-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--theme);
+    color: #FFFFFF;
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--theme) 45%, transparent);
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .logo-wrap img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .center-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(15, 23, 42, 0.84);
+    border: 2.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    border-radius: 28px;
+    padding: 36px 46px;
+    text-align: center;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+  }
+  .sub-kicker {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+  }
+  .main-title {
+    font-weight: 800;
+    font-size: 74px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    max-height: 255px;
+    word-break: break-word;
+  }
+  .highlight-note {
+    margin-top: 18px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  /* Chừa góc dưới phải 190px cho nhãn thời lượng YouTube */
+  .bottom-cta {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 26px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+  }
+  .cta-chip {
+    background: var(--accent);
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 19px;
+    padding: 7px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .cta-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F8FAFC;
+  }
+  .cta-text strong {
+    color: #38BDF8;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="stripe-bg"></div>
+
+    <div class="top-row">
+      <div class="alert-tag">⚡ {{ group_label }}{% if session_badge %} · {{ session_badge }}{% endif %}</div>
+      <div class="logo-wrap">
+        {% if logo_data_uri %}
+        <img src="{{ logo_data_uri }}" alt="BM Education">
+        {% else %}
+        <strong>{{ brand_name }}</strong>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="center-card">
+      <div class="sub-kicker">{{ eyebrow_text }}</div>
+      <h1 class="main-title" id="fit-title">{{ title }}</h1>
+      {% if sub_highlight %}
+      <div class="highlight-note">{{ sub_highlight }}</div>
+      {% endif %}
+    </div>
+
+    <div class="bottom-cta">
+      <span class="cta-chip">THI THỬ MIỄN PHÍ</span>
+      <span class="cta-text">Phòng thi ảo <strong>{{ website_short_display }}</strong> — Chấm điểm tự động & giải chi tiết!</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const el = document.getElementById('fit-title');
+      let size = 74;
+      const maxH = 245;
+      while (el.scrollHeight > maxH && size > 40) {
+        size -= 3;
+        el.style.fontSize = size + 'px';
+      }
+    })();
+  </script>
+</body>
+</html>

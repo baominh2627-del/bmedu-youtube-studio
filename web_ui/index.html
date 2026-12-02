@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM Education — YouTube Studio & Auto Uploader</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>BM Education · YouTube Studio</h1>
+        <p class="subtitle">Tự động tạo Ảnh bìa 1280×720 · Mô tả Bài học & Web Luyện Đề · Đồng bộ Drive → YouTube</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div id="auth-badge" class="status-pill offline">Chế độ Offline (Dùng ngay)</div>
+      <button id="btn-connect-google" class="btn btn-outline btn-sm" type="button">🔗 Kết nối Google</button>
+      <button id="btn-open-outputs" class="btn btn-ghost btn-sm" type="button">📂 Mở thư mục Outputs</button>
+    </div>
+  </header>
+
+  <!-- Thanh tiến độ toàn cục khi đang Upload -->
+  <div id="global-job-bar" class="job-bar hidden">
+    <div class="job-info">
+      <span id="job-status-text">Đang xử lý...</span>
+      <span id="job-percent-text">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="job-progress-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab-studio">🎨 1. Tạo Ảnh Bìa & Mô Tả (Up Thủ Công / Trực Tiếp)</button>
+    <button class="tab-btn" data-tab="tab-drive">☁️ 2. Hàng Đợi Google Drive & Lịch Sử Đăng</button>
+    <button class="tab-btn" data-tab="tab-config">⚙️ 3. Cấu Hình Nhóm, Web Luyện Đề & Tự Động Hóa</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: STUDIO ==================== -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Cột trái: Form nhập liệu -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Thông tin Bài học & Nhóm</h2>
+            <span class="hint-tag">Tự cập nhật tức thì</span>
+          </div>
+
+          <div class="quick-parse-box">
+            <label for="inp-raw-filename">⚡ Dán tên file video (tự tách Nhóm + Ngày + Tiêu đề):</label>
+            <div class="row-inline">
+              <input id="inp-raw-filename" type="text" placeholder="VD: BUỔI 31_10 - NHÓM LÝ 12 - 03_ ÔN TẬP GIỮA HỌC KÌ I.mp4">
+              <button id="btn-parse-filename" class="btn btn-secondary btn-sm" type="button">Tách nhanh</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="sel-group">Nhóm / Chuyên mục</label>
+              <select id="sel-group"></select>
+            </div>
+            <div class="form-group">
+              <label for="inp-session">Buổi / Ngày học (tùy chọn)</label>
+              <input id="inp-session" type="text" placeholder="VD: Buổi 31/10 hoặc Buổi 05">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inp-title">Tiêu đề Bài học (in lên ảnh bìa & tiêu đề YouTube)</label>
+            <input id="inp-title" type="text" value="Ôn tập Giữa Học Kì I - Trọng tâm Nhiệt Học" placeholder="Nhập tiêu đề bài giảng...">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="sel-layout">Mẫu bố cục Ảnh bìa (1280×720)</label>
+              <select id="sel-layout">
+                <option value="">Theo mặc định của Nhóm</option>
+                <option value="class_session">Buổi Học Nhóm (Dark Tech Grid)</option>
+                <option value="lecture_visual">Bài Giảng + Khung Ảnh Minh Họa</option>
+                <option value="exam_focus">Chữa Đề / Giải Chi Tiết Nổi Bật</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sel-privacy">Chế độ hiển thị YouTube</label>
+              <select id="sel-privacy">
+                <option value="">Theo mặc định của Nhóm</option>
+                <option value="unlisted">Không công khai (Unlisted - Nhóm học)</option>
+                <option value="public">Công khai (Public)</option>
+                <option value="private">Riêng tư (Private)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="inp-hook">Dòng nhấn phía trên tiêu đề (tùy chọn)</label>
+              <input id="inp-hook" type="text" placeholder="Mặc định lấy theo Nhóm...">
+            </div>
+            <div class="form-group">
+              <label for="inp-visual-img">Ảnh minh họa phụ cho Layout 2 (tùy chọn)</label>
+              <input id="inp-visual-img" type="file" accept="image/*">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-action">
+              <label for="inp-notes">Nội dung chính của bài học (mỗi dòng 1 ý — đưa vào phần đầu mô tả)</label>
+              <button id="btn-ai-suggest" class="btn btn-accent btn-xs" type="button">✨ AI gợi ý nội dung</button>
+            </div>
+            <textarea id="inp-notes" rows="4" placeholder="- Hệ thống công thức cân bằng nhiệt & chuyển thể&#10;- Phân tích câu hỏi Đúng/Sai thường sai&#10;- Mẹo bấm máy giải nhanh trong 15 giây"></textarea>
+          </div>
+
+          <div class="action-bar">
+            <button id="btn-export-package" class="btn btn-primary" type="button">📥 Xuất Ảnh Bìa (.JPG) + Lưu Gói Text</button>
+          </div>
+
+          <hr class="divider">
+
+          <div class="direct-upload-box">
+            <h3>🚀 Hoặc Upload thẳng file Video từ máy lên YouTube</h3>
+            <p class="muted-sm">Tự động gắn luôn Ảnh bìa đang xem bên phải + Mô tả + Playlist của Nhóm (cần kết nối Google).</p>
+            <div class="form-group">
+              <label for="inp-local-video-path">Cách 1 (Nhanh nhất cho file nặng): Dán đường dẫn file video trên máy</label>
+              <div class="row-inline">
+                <input id="inp-local-video-path" type="text" placeholder="VD: C:\Videos\Buoi_05_Nhom_Ly_12.mp4">
+                <button id="btn-upload-by-path" class="btn btn-success btn-sm" type="button">Đăng ngay</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inp-local-video-file">Cách 2: Hoặc chọn file video trực tiếp từ trình duyệt</label>
+              <div class="row-inline">
+                <input id="inp-local-video-file" type="file" accept="video/*">
+                <button id="btn-upload-by-file" class="btn btn-success btn-sm" type="button">Tải lên & Đăng</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Live Preview Ảnh bìa + Copy 1 chạm -->
+        <div class="preview-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Xem trước Ảnh bìa YouTube (1280×720 · 16:9)</h2>
+              <span id="export-result-link" class="export-badge hidden"></span>
+            </div>
+            <div id="thumb-stage" class="thumb-stage">
+              <iframe id="thumb-iframe" title="Thumbnail Live Preview" sandbox="allow-scripts"></iframe>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Gói Nội Dung Copy 1 Chạm (Dán vào YouTube Studio)</h2>
+            </div>
+
+            <div class="copy-block">
+              <div class="copy-header">
+                <span class="copy-label">Tiêu đề YouTube (<span id="title-char-count">0</span>/100 ký tự)</span>
+                <button class="btn btn-copy btn-xs" data-copy-target="out-yt-title" type="button">📋 Copy Tiêu đề</button>
+              </div>
+              <input id="out-yt-title" type="text" readonly>
+            </div>
+
+            <div class="copy-block">
+              <div class="copy-header">
+                <span class="copy-label">Mô tả đầy đủ (Bài học + Web Luyện Đề + Liên hệ + Hashtags)</span>
+                <button class="btn btn-copy btn-xs" data-copy-target="out-yt-desc" type="button">📋 Copy Mô tả</button>
+              </div>
+              <textarea id="out-yt-desc" rows="10" readonly></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="copy-block">
+                <div class="copy-header">
+                  <span class="copy-label">Tags chuẩn SEO</span>
+                  <button class="btn btn-copy btn-xs" data-copy-target="out-yt-tags" type="button">📋 Copy Tags</button>
+                </div>
+                <textarea id="out-yt-tags" rows="3" readonly></textarea>
+              </div>
+
+              <div class="copy-block">
+                <div class="copy-header">
+                  <span class="copy-label">Tin nhắn gửi nhóm Zalo lớp</span>
+                  <button class="btn btn-copy btn-xs" data-copy-target="out-zalo-msg" type="button">📋 Copy Tin Zalo</button>
+                </div>
+                <textarea id="out-zalo-msg" rows="3" readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GOOGLE DRIVE & LỊCH SỬ ==================== -->
+    <section id="tab-drive" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Hàng đợi Video mới trên Google Drive</h2>
+            <p class="muted-sm">Quét các thư mục Drive, tự động tách Nhóm & Tiêu đề, lọc bỏ sạch các clip nháp (scene_, seg_, test_).</p>
+          </div>
+          <div class="row-inline">
+            <button id="btn-init-drive-queue" class="btn btn-outline btn-sm" type="button">📁 Tạo bộ thư mục Auto Queue trên Drive</button>
+            <button id="btn-scan-drive" class="btn btn-primary btn-sm" type="button">🔄 Quét Drive ngay</button>
+          </div>
+        </div>
+
+        <div id="drive-queue-toolbar" class="queue-toolbar hidden">
+          <label class="checkbox-inline">
+            <input id="chk-select-all-drive" type="checkbox" checked> Chọn tất cả (<span id="drive-count-label">0</span> video)
+          </label>
+          <div class="row-inline">
+            <button id="btn-drive-generate-only" class="btn btn-secondary btn-sm" type="button">🖼️ Chỉ xuất Ảnh bìa + Mô tả (Để tự up)</button>
+            <button id="btn-drive-upload-selected" class="btn btn-success btn-sm" type="button">🚀 Tự động Tải & Đăng lên YouTube</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 40px">Chọn</th>
+                <th>File gốc trên Drive</th>
+                <th>Nhóm học</th>
+                <th>Buổi</th>
+                <th>Tiêu đề bài học (Sửa trực tiếp nếu cần)</th>
+                <th>Hiển thị</th>
+                <th>Dung lượng</th>
+              </tr>
+            </thead>
+            <tbody id="drive-queue-tbody">
+              <tr><td colspan="7" class="empty-cell">Bấm "🔄 Quét Drive ngay" để tìm video mới chưa đăng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 22px;">
+        <div class="card-header">
+          <h2>Lịch sử Video đã xử lý (`youtube_tracker.json`)</h2>
+          <button id="btn-refresh-history" class="btn btn-ghost btn-sm" type="button">↻ Làm mới</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Nhóm</th>
+                <th>Tiêu đề YouTube</th>
+                <th>Trạng thái</th>
+                <th>Chế độ</th>
+                <th>Link YouTube & Tin Zalo</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr><td colspan="6" class="empty-cell">Chưa có lịch sử upload nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CẤU HÌNH ==================== -->
+    <section id="tab-config" class="tab-panel">
+      <div class="studio-grid">
+        <!-- Cột trái: Quản lý Nhóm học -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Quản lý Danh sách Nhóm học</h2>
+            <button id="btn-new-group" class="btn btn-secondary btn-sm" type="button">+ Thêm nhóm mới</button>
+          </div>
+
+          <div id="groups-list" class="groups-pills"></div>
+
+          <form id="form-group-edit" class="group-edit-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Mã ID Nhóm (không dấu, duy nhất)</label>
+                <input id="cfg-grp-id" type="text" placeholder="VD: nhom_ly_12_04" required>
+              </div>
+              <div class="form-group">
+                <label>Tên hiển thị Nhóm (trên ảnh bìa & tiêu đề)</label>
+                <input id="cfg-grp-label" type="text" placeholder="VD: NHÓM LÝ 12 - 04" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Môn học</label>
+                <input id="cfg-grp-subject" type="text" placeholder="VD: Vật Lý 12">
+              </div>
+              <div class="form-group">
+                <label>Dòng phụ đề mặc định trên ảnh bìa</label>
+                <input id="cfg-grp-subtitle" type="text" placeholder="VD: LỚP VẬT LÝ 12 CHUYÊN SÂU">
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Màu chủ đạo</label>
+                <input id="cfg-grp-theme" type="color" value="#38BDF8">
+              </div>
+              <div class="form-group">
+                <label>Màu nhấn phụ</label>
+                <input id="cfg-grp-accent" type="color" value="#FBBF24">
+              </div>
+              <div class="form-group">
+                <label>Layout ảnh bìa</label>
+                <select id="cfg-grp-layout">
+                  <option value="class_session">Buổi Học Nhóm</option>
+                  <option value="lecture_visual">Bài Giảng + Ảnh</option>
+                  <option value="exam_focus">Chữa Đề Nổi Bật</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Chế độ hiển thị mặc định</label>
+                <select id="cfg-grp-privacy">
+                  <option value="unlisted">unlisted (Không công khai - Nhóm học)</option>
+                  <option value="public">public (Công khai)</option>
+                  <option value="private">private (Riêng tư)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tên thư mục con trong `YouTube_Auto_Queue`</label>
+                <input id="cfg-grp-subfolder" type="text" placeholder="VD: NHOM_LY_12_04">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label>YouTube Playlist ID (tự động thêm video vào danh sách phát)</label>
+                <button id="btn-load-playlists" class="btn btn-ghost btn-xs" type="button">📥 Lấy danh sách Playlist từ kênh</button>
+              </div>
+              <div class="row-inline">
+                <input id="cfg-grp-playlist" type="text" placeholder="VD: PLxxxxxxxxxxxxxxxx">
+                <select id="sel-channel-playlists" class="hidden"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Từ khóa nhận diện trong tên file (cách nhau bởi dấu phẩy)</label>
+              <input id="cfg-grp-keywords" type="text" placeholder="NHÓM LÝ 12 - 03, LÝ 12 - 03">
+            </div>
+
+            <div class="form-group">
+              <label>Hashtags cuối mô tả (cách nhau khoảng trắng)</label>
+              <input id="cfg-grp-hashtags" type="text" placeholder="#BMEducation #VatLy12 #OnThiTHPT">
+            </div>
+
+            <div class="row-between">
+              <label class="checkbox-inline">
+                <input id="cfg-grp-autoupload" type="checkbox" checked> Cho phép chạy trong chế độ Auto 100%
+              </label>
+              <div class="row-inline">
+                <button id="btn-delete-group" class="btn btn-danger btn-sm" type="button">Xóa nhóm</button>
+                <button class="btn btn-primary btn-sm" type="submit">💾 Lưu Nhóm này</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Cột phải: Cấu hình Web Luyện Đề & Hệ thống tự động -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Cấu hình Thương hiệu & Web Luyện Đề</h2>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Link đầy đủ Web Luyện Đề (trong mô tả)</label>
+                <input id="cfg-brand-url" type="text" placeholder="https://bmedu.vercel.app">
+              </div>
+              <div class="form-group">
+                <label>Tên miền ngắn (hiển thị trên Ảnh bìa)</label>
+                <input id="cfg-brand-short" type="text" placeholder="bmedu.vercel.app">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Khẩu hiệu Web Luyện Đề (trên Ảnh bìa)</label>
+                <input id="cfg-brand-tagline" type="text">
+              </div>
+              <div class="form-group">
+                <label>Số Zalo liên hệ / tư vấn</label>
+                <input id="cfg-brand-zalo" type="text">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Các dòng nổi bật giới thiệu Web Luyện Đề (mỗi dòng 1 ý)</label>
+              <textarea id="cfg-brand-highlights" rows="4"></textarea>
+            </div>
+            <button id="btn-save-brand" class="btn btn-primary btn-sm" type="button">💾 Lưu thông tin Web Luyện Đề</button>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <h2>Cấu hình Tự động hóa 100% & AI (Gemini)</h2>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>ID Thư mục gốc `YouTube_Auto_Queue` trên Drive</label>
+                <input id="cfg-set-queueroot" type="text" placeholder="Bấm nút Tạo bộ thư mục ở Tab 2 hoặc dán Folder ID">
+              </div>
+              <div class="form-group">
+                <label>Giới hạn số video tối đa / 1 lần chạy tự động</label>
+                <input id="cfg-set-maxrun" type="number" min="1" max="50" value="5">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Dung lượng video tối thiểu (MB - lọc clip nháp)</label>
+                <input id="cfg-set-minmb" type="number" min="0" step="0.5" value="5">
+              </div>
+              <div class="form-group">
+                <label>Gemini API Key (tùy chọn viết mô tả bằng AI)</label>
+                <input id="cfg-set-geminikey" type="password" placeholder="Để trống nếu chỉ dùng Offline miễn phí">
+              </div>
+            </div>
+            <div class="row-between" style="margin-top: 8px;">
+              <label class="checkbox-inline">
+                <input id="cfg-set-moveafter" type="checkbox" checked> Tự chuyển file Drive vào `Da_Dang_YouTube` sau khi đăng
+              </label>
+              <label class="checkbox-inline">
+                <input id="cfg-set-aienabled" type="checkbox"> Tự bật AI khi chạy ngầm
+              </label>
+            </div>
+            <div style="margin-top: 14px;">
+              <button id="btn-save-settings" class="btn btn-primary btn-sm" type="button">💾 Lưu cấu hình Tự động hóa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

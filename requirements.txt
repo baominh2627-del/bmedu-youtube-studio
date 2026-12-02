@@ -1,0 +1,15 @@
+# BM Education YouTube Studio & Auto Uploader Dependencies
+# Base interpreter: C:\Users\DELL\AppData\Local\Programs\Python\Python313\python.exe
+Pillow>=10.0.0
+opencv-python>=4.8.0
+playwright>=1.40.0
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+jinja2>=3.1.3
+google-api-python-client>=2.120.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-genai>=0.3.0
+winotify>=1.1.0
+imageio-ffmpeg>=0.4.9

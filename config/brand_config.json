@@ -1,0 +1,53 @@
+{
+  "brand_name": "BM Education",
+  "logo_path": "assets/bm_logo_transparent.png",
+  "website_url": "https://bmedu.vercel.app",
+  "website_short_display": "bmedu.vercel.app",
+  "website_tagline": "Luyện đề miễn phí: ĐGNL HSA · TSA · V-ACT · TN THPT",
+  "zalo_contact": "0372 336 302",
+  "target_generations": "2k9, 2k10, 2k11",
+  "website_highlights": [
+    "Đầy đủ đề thi thử TN THPT (Toán, Vật Lý, Hóa Học, Tiếng Anh, Lịch Sử) bám sát cấu trúc mới của Bộ GD&ĐT.",
+    "Bộ đề chuyên sâu các kỳ thi riêng: ĐGNL HSA (ĐHQG Hà Nội), ĐGTD TSA (Bách Khoa), V-ACT (ĐHQG TP.HCM).",
+    "Phòng thi trực tuyến bấm giờ chuẩn thi thật, chấm điểm tự động kèm lời giải chi tiết từng bước.",
+    "Mở HOÀN TOÀN MIỄN PHÍ cho học sinh 2k9, 2k10, 2k11!"
+  ],
+  "topic_quiz_links": [
+    {
+      "keywords": ["nhiệt", "nội năng", "cân bằng nhiệt", "nhiệt lượng", "động lực học"],
+      "label": "Làm ngay đề trắc nghiệm Chuyên đề Nhiệt Học Vật Lý 12 (chấm điểm tự động)",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Nắm vững bản chất chuyển hóa nội năng, phương trình cân bằng nhiệt và phương pháp giải nhanh các dạng bài vận dụng."
+    },
+    {
+      "keywords": ["khí lý tưởng", "van der waals", "khí thực", "đẳng nhiệt", "đẳng tích", "đẳng áp", "boyle", "charles"],
+      "label": "Luyện tập ngay Chuyên đề Khí Lý Tưởng & Khí Thực Vật Lý 12",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Phân tích các quá trình biến đổi trạng thái chất khí, đồ thị p-V-T và phương trình trạng thái trọng tâm."
+    },
+    {
+      "keywords": ["từ trường", "cyclotron", "cảm ứng từ", "lực từ", "lorentz", "sóng điện từ", "maxwell", "maxwall"],
+      "label": "Luyện đề Chuyên đề Từ Trường & Cảm Ứng Điện Từ Vật Lý 12",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Hệ thống hóa quy tắc xác định chiều lực từ, chuyển động hạt mang điện trong điện từ trường và bài toán thực tế."
+    },
+    {
+      "keywords": ["hạt nhân", "phóng xạ", "độ hụt khối", "năng lượng liên kết"],
+      "label": "Luyện đề Chuyên đề Vật Lý Hạt Nhân 12 chuẩn cấu trúc mới",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Trọng tâm phản ứng hạt nhân, định luật phóng xạ và các bài toán tính tuổi mẫu vật, năng lượng tỏa thu."
+    },
+    {
+      "keywords": ["hsa", "tsa", "v-act", "đgnl", "đgtd", "tư duy"],
+      "label": "Thi thử phòng thi ảo ĐGNL HSA · TSA · V-ACT miễn phí",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Rèn kỹ năng phân tích đề, xử lý câu hỏi tư duy khoa học và tối ưu tốc độ làm bài trong phòng thi thực chiến."
+    },
+    {
+      "keywords": ["ghki", "ghkii", "giữa học kì", "giữa kì", "cuối kì", "ôn tập", "tổng ôn"],
+      "label": "Thi thử đề Ôn tập Giữa kì / Học kì có bấm giờ & giải chi tiết",
+      "url": "https://bmedu.vercel.app",
+      "topic_summary": "Tổng rà soát kiến thức trọng tâm, quét sạch các bẫy sai lầm thường gặp ở dạng trắc nghiệm Đúng/Sai và Trả lời ngắn."
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_face_css | safe }}
+  :root {
+    --theme: {{ theme_color }};
+    --accent: {{ accent_color }};
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #070B16;
+    color: #F8FAFC;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background:
+      radial-gradient(circle at 86% 22%, color-mix(in srgb, var(--theme) 24%, transparent) 0%, transparent 46%),
+      radial-gradient(circle at 14% 88%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 42%),
+      linear-gradient(135deg, #070B16 0%, #0D1528 55%, #111D38 100%);
+    padding: 46px 60px 44px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Lưới tọa độ công nghệ chìm */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+    pointer-events: none;
+  }
+  /* Vòng quỹ đạo vật lý trang trí bên phải */
+  .orbit-deco {
+    position: absolute;
+    right: -70px;
+    top: 95px;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    border: 2px dashed color-mix(in srgb, var(--theme) 30%, transparent);
+    pointer-events: none;
+  }
+  .orbit-deco::before {
+    content: '';
+    position: absolute;
+    inset: 58px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .top-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .badges-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .group-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid var(--theme);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--theme) 28%, transparent);
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+  }
+  .group-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--theme);
+    box-shadow: 0 0 12px var(--theme);
+  }
+  .session-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, #0F172A);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1.5px solid rgba(148, 163, 184, 0.24);
+  }
+  .brand-logo {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-fallback {
+    font-weight: 800;
+    font-size: 24px;
+    color: #38BDF8;
+  }
+  .hero {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: auto 0;
+    padding-left: 28px;
+    border-left: 8px solid var(--theme);
+  }
+  .eyebrow {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--theme);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .main-title {
+    font-weight: 800;
+    font-size: 76px;
+    line-height: 1.16;
+    color: #FFFFFF;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    word-break: break-word;
+    max-height: 305px;
+  }
+  .note-strip {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 14px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #E2E8F0;
+    font-size: 23px;
+    font-weight: 600;
+    max-width: 980px;
+  }
+  /* Chừa trống góc dưới bên phải 165px cho nhãn thời lượng video YouTube */
+  .bottom-bar {
+    position: relative;
+    z-index: 2;
+    max-width: 1055px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 24px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(23, 37, 68, 0.92) 100%);
+    border: 1.5px solid color-mix(in srgb, var(--theme) 50%, rgba(148,163,184,0.2));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+  .web-cta-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .web-badge {
+    background: var(--accent);
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .web-domain {
+    font-size: 25px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .web-tagline {
+    font-size: 18.5px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-overlay"></div>
+    <div class="orbit-deco"></div>
+
+    <div class="top-bar">
+      <div class="badges-left">
+        <div class="group-pill">
+          <span class="group-dot"></span>
+          <span>{{ group_label }}</span>
+        </div>
+        {% if session_badge %}
+        <div class="session-pill">{{ session_badge }}</div>
+        {% endif %}
+      </div>
+
+      <div class="brand-box">
+        {% if logo_data_uri %}
+        <img class="brand-logo" src="{{ logo_data_uri }}" alt="BM Education">
+        {% else %}
+        <span class="brand-fallback">{{ brand_name }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">{{ eyebrow_text }}</div>
+      <h1 class="main-title" id="fit-title">{{ title }}</h1>
+      {% if sub_highlight %}
+      <div class="note-strip">✦ {{ sub_highlight }}</div>
+      {% endif %}
+    </div>
+
+    <div class="bottom-bar">
+      <div class="web-cta-left">
+        <span class="web-badge">WEB LUYỆN ĐỀ FREE</span>
+        <span class="web-domain">{{ website_short_display }}</span>
+      </div>
+      <div class="web-tagline">{{ website_tagline }}</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const el = document.getElementById('fit-title');
+      let size = 76;
+      const maxH = 295;
+      while (el.scrollHeight > maxH && size > 42) {
+        size -= 3;
+        el.style.fontSize = size + 'px';
+      }
+    })();
+  </script>
+</body>
+</html>

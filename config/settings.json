@@ -1,0 +1,59 @@
+{
+  "credentials_file": "credentials.json",
+  "token_file": "token.json",
+  "tracker_file": "youtube_tracker.json",
+  "temp_dir": "temp_downloads",
+  "outputs_dir": "outputs",
+  "logs_dir": "logs",
+  "server_host": "127.0.0.1",
+  "server_port": 8765,
+  "chunk_size_mb": 8,
+  "min_size_mb": 5.0,
+  "min_free_space_multiplier": 1.5,
+  "max_uploads_per_run": 5,
+  "default_category_id": "27",
+  "default_language": "vi",
+  "default_group_id": "nhom_ly_12_03",
+  "allowed_extensions": [".mp4", ".mov", ".mkv"],
+  "exclude_prefixes": [
+    "scene_",
+    "seg_",
+    "test_",
+    "page@",
+    "temp_",
+    "concat_",
+    "story_stream",
+    "video_stream",
+    "demo_1",
+    "demo_2",
+    "FDown"
+  ],
+  "exclude_substrings": [
+    "_raw",
+    "_nhap",
+    "_draft",
+    "_nowatermark"
+  ],
+  "auto_queue_root_folder_id": "",
+  "auto_create_queue_subfolders": true,
+  "move_after_upload": true,
+  "uploaded_archive_subfolder_name": "Da_Dang_YouTube",
+  "schedule_time_vn": "19:00",
+  "ai_enabled": false,
+  "ai_model": "gemini-2.5-flash",
+  "enable_toast_notifications": true,
+  "scan_extra_drive_folders": [
+    {
+      "name": "03_Day_Hoc_Va_Gia_Su",
+      "drive_folder_id": "15hXTztqkxJ0TCzfRUoY90Rj5ZlydUI-K",
+      "default_group_id": "nhom_ly_12_03",
+      "auto_upload": false
+    },
+    {
+      "name": "06_Du_An_Video_Giao_Duc",
+      "drive_folder_id": "1ay3NSJBB0Blf1NG6x8qFLWDkDZSwJno5",
+      "default_group_id": "bai_giang_cong_khai",
+      "auto_upload": false
+    }
+  ]
+}

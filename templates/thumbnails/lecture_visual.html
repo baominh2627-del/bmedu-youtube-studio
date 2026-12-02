@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_face_css | safe }}
+  :root {
+    --theme: {{ theme_color }};
+    --accent: {{ accent_color }};
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #070B16;
+    color: #F8FAFC;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background:
+      radial-gradient(circle at 78% 36%, color-mix(in srgb, var(--theme) 26%, transparent) 0%, transparent 48%),
+      linear-gradient(125deg, #060A14 0%, #0E172C 58%, #152242 100%);
+    padding: 44px 54px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 38px;
+    align-items: stretch;
+  }
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .logo-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(148, 163, 184, 0.25);
+  }
+  .logo-chip img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+  .cat-pill {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid var(--theme);
+    color: var(--theme);
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+  }
+  .title-zone {
+    margin: auto 0;
+  }
+  .hook-ribbon {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #EF4444));
+    color: #090D16;
+    font-weight: 800;
+    font-size: 20px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 18px;
+  }
+  .main-title {
+    font-weight: 800;
+    font-size: 68px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    max-height: 285px;
+    word-break: break-word;
+  }
+  .subtitle-line {
+    margin-top: 16px;
+    font-size: 23px;
+    font-weight: 600;
+    color: #CBD5E1;
+  }
+  .web-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 22px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid color-mix(in srgb, var(--theme) 50%, transparent);
+  }
+  .web-pill {
+    background: var(--theme);
+    color: #08101E;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .web-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .web-url {
+    font-size: 23px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .web-sub {
+    font-size: 17px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  /* Cột phải: Khung ảnh minh họa hoặc Card công thức BM Education (chừa góc dưới phải cho YouTube badge) */
+  .right-col {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 54px;
+  }
+  .visual-frame {
+    width: 100%;
+    height: 470px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 3px solid var(--theme);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px color-mix(in srgb, var(--theme) 25%, transparent);
+    background: linear-gradient(150deg, #111C35 0%, #0B1324 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .visual-frame img.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .concept-fallback {
+    padding: 34px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .atom-ring {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    border: 3px solid var(--theme);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 26px color-mix(in srgb, var(--theme) 30%, transparent);
+    font-size: 54px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .concept-title {
+    font-size: 27px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+  .concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .concept-tags span {
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    font-size: 17px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left-col">
+      <div class="header-row">
+        {% if logo_data_uri %}
+        <div class="logo-chip"><img src="{{ logo_data_uri }}" alt="BM Education"></div>
+        {% endif %}
+        <div class="cat-pill">{{ group_label }}{% if session_badge %} · {{ session_badge }}{% endif %}</div>
+      </div>
+
+      <div class="title-zone">
+        <div class="hook-ribbon">{{ eyebrow_text }}</div>
+        <h1 class="main-title" id="fit-title">{{ title }}</h1>
+        {% if sub_highlight %}
+        <div class="subtitle-line">{{ sub_highlight }}</div>
+        {% endif %}
+      </div>
+
+      <div class="web-footer">
+        <span class="web-pill">LUYỆN ĐỀ FREE</span>
+        <div class="web-info">
+          <span class="web-url">{{ website_short_display }}</span>
+          <span class="web-sub">{{ website_tagline }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="visual-frame">
+        {% if visual_data_uri %}
+        <img class="preview-img" src="{{ visual_data_uri }}" alt="Preview">
+        {% else %}
+        <div class="concept-fallback">
+          <div class="atom-ring">∑F</div>
+          <div class="concept-title">Học Bản Chất · Luyện Thực Chiến</div>
+          <div class="concept-tags">
+            <span>TN THPT 2027</span>
+            <span>ĐGNL HSA</span>
+            <span>ĐGTD TSA</span>
+            <span>V-ACT</span>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const el = document.getElementById('fit-title');
+      let size = 66;
+      const maxH = 235;
+      while (el.scrollHeight > maxH && size > 38) {
+        size -= 3;
+        el.style.fontSize = size + 'px';
+      }
+    })();
+  </script>
+</body>
+</html>
