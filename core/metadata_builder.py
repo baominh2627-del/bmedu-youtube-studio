@@ -153,7 +153,7 @@ def build_metadata_package(
     bullets_block = "\n".join(f"✅ {b}" for b in lesson_bullets) if lesson_bullets else ""
 
     # Khối 2: Giới thiệu Web Luyện Đề BM Education
-    web_url = brand_config.get("website_url", "https://bmedu.vercel.app").strip()
+    web_url = brand_config.get("website_url", "https://bmstudy-vn.web.app/").strip()
     highlights = brand_config.get("website_highlights", [])
     highlights_text = "\n".join(f"• {h}" for h in highlights)
 
@@ -204,7 +204,7 @@ def build_metadata_package(
         custom_tags or [],
         (ai_data.get("suggested_tags", []) if ai_data else []),
         group.get("default_tags", []),
-        [clean_title, group_label, "BM Education", "Web luyện đề miễn phí", brand_config.get("website_short_display", "bmedu.vercel.app")],
+        [clean_title, group_label, "BM Education", "Web luyện đề miễn phí", brand_config.get("website_short_display", "bmstudy-vn.web.app")],
     ):
         for t in src:
             t_clean = str(t).strip().replace("#", "")

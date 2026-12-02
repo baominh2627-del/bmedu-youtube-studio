@@ -161,7 +161,7 @@ def render_thumbnail_html(
         "sub_highlight": first_note_line,
         "brand_name": brand_config.get("brand_name", "BM Education"),
         "logo_data_uri": file_to_data_uri(logo_path),
-        "website_short_display": brand_config.get("website_short_display", "bmedu.vercel.app"),
+        "website_short_display": brand_config.get("website_short_display", "bmstudy-vn.web.app"),
         "website_tagline": brand_config.get("website_tagline", "Luyện đề miễn phí: ĐGNL HSA · TSA · THPT"),
         "visual_data_uri": visual_data_uri,
     }
@@ -243,7 +243,7 @@ def _fallback_pillow_render(
         draw.text((64, y_t), line, fill=(255, 255, 255), font=f_title)
         y_t += 82
 
-    web_txt = f"Web luyện đề miễn phí: {brand_config.get('website_short_display', 'bmedu.vercel.app')}  |  {brand_config.get('website_tagline', '')}"
+    web_txt = f"Web luyện đề miễn phí: {brand_config.get('website_short_display', 'bmstudy-vn.web.app')}  |  {brand_config.get('website_tagline', '')}"
     draw.rounded_rectangle([60, 615, 1060, 678], radius=16, fill=(15, 23, 42), outline=(251, 191, 36), width=2)
     draw.text((84, 632), web_txt[:80], fill=(251, 191, 36), font=f_footer)
 
